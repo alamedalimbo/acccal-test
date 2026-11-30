@@ -19,7 +19,7 @@ An automated 100% battery calibration manager for **Advanced Charging Controller
 
 
 ## Installation
-1. Download from it **Releases**
+1. Download from the **Releases** page
 2. Run in a root terminal:
    ```sh
    su
@@ -32,10 +32,10 @@ Control `acccal` via root shell commands:
 | Command | Description |
 | :--- | :--- |
 | `acccal status` | View active status and counts |
-| `acccal cycle <N>` | Calibrate every *N* cycles |
-| `acccal days <N>` | Calibrate every *N* days |
+| `acccal cycle <num>` | Calibrate every *num* cycles |
+| `acccal days <num>` | Calibrate every *num* days |
 | `acccal monthly <DD>` | Calibrate on day *DD* of the month |
 | `acccal now` | Force an immediate 100% calibration |
-| `acccal on` / `off` | Toggle auto-calibration |
+| `acccal on` / `acccal off` | Toggle auto-calibration |
 | `acccal log [clear]` | Manage calibration history logs |
-| `acccal delete` | Remove ACC hook and clean up files |
+| `acccal delete` | Uninstall & Remove ACC hook and files |
