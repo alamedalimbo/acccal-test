@@ -14,7 +14,7 @@ An automated 100% battery calibration manager for **Advanced Charging Controller
 ## Requirements
 * Rooted Android (Magisk, KernelSU, or APatch)
 * **Advanced Charging Controller (ACC)** — install one of the following:
-  * [seyedehsanhadi/acc (Fork)](https://github.com) **(Recommended)**
+  * [seyedehsanhadi/acc (Fork)](https://github.com/seyedehsanhadi/acc/releases) **(Recommended)**
   * [VR-25/acc (Original)](https://github.com/VR-25/acc/releases)
 
 
