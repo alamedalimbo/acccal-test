@@ -13,7 +13,10 @@ An automated 100% battery calibration manager for **Advanced Charging Controller
 
 ## Requirements
 * Rooted Android (Magisk, KernelSU, or APatch)
-* [Advanced Charging Controller (ACC)](https://github.com/VR-25/acc/releases)
+* **Advanced Charging Controller (ACC)** — install one of the following:
+  * [seyedehsanhadi/acc (Fork)](https://github.com) **(Recommended)**
+  * [VR-25/acc (Original)](https://github.com/VR-25/acc/releases)
+
 
 ## Installation
 1. Download `install_acccal_1-X.sh` via [Releases](https://github.com/alamedalimbo/acccal/releases).
