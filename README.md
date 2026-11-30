@@ -19,7 +19,7 @@ An automated 100% battery calibration manager for **Advanced Charging Controller
 
 
 ## Installation
-1. Download `install_acccal_1-X.sh` via [Releases](https://github.com/alamedalimbo/acccal/releases).
+1. Download from it **Releases**
 2. Run in a root terminal:
    ```sh
    su
