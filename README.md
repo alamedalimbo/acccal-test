@@ -1,9 +1,38 @@
 # acccal
 
-An automated battery calibration manager for Advanced Charging Controller (ACC) on rooted Android devices.
+An automated 100% battery calibration manager for **Advanced Charging Controller (ACC)** on rooted Android devices.
 
-## Overview
-`acccal` utilizes ACC's native `loopCmd` daemon to handle automated 100% battery calibrations without background services. It supports cycle-based, days-based, and monthly scheduling with built-in cooldowns and boot clock validation.
+`acccal` integrates into ACC's `loopCmd` daemon with zero extra background services to periodically run `acc -f 100` while preserving your daily charge limits.
 
-## Installation & Usage
-Download the installer script from [acccal Releases](https://github.com) and execute it via a root terminal. For detailed command-line usage and full documentation, please refer to the project repository on [GitHub](https://github.com).
+## Features
+* **Zero Extra Daemons:** Uses ACC's native loop.
+* **Cycle-Based Mode (Default):** Triggers at *N* cycles (default: 10), paired with a 35-day safety net.
+* **Days-Based Mode:** Triggers every *N* days (default: 14) for devices with unreliable cycle tracking.
+* **Monthly Mode:** Triggers on or after a specified day (`01`–`28`).
+* **Smart Guards:** 12-hour cooldown and boot clock validation.
+
+## Requirements
+* Rooted Android (Magisk, KernelSU, or APatch)
+* [Advanced Charging Controller (ACC)](https://github.com)
+
+## Installation
+1. Download `install_acccal_1-1.sh` via [Releases](https://github.com).
+2. Run in a root terminal:
+   ```sh
+   su
+   sh /sdcard/Download/install_acccal_1-1.sh
+   ```
+
+## Usage
+Control `acccal` via root shell commands:
+
+| Command | Description |
+| :--- | :--- |
+| `acccal status` | View active status and counts |
+| `acccal cycle <N>` | Calibrate every *N* cycles |
+| `acccal days <N>` | Calibrate every *N* days |
+| `acccal monthly <DD>` | Calibrate on day *DD* of the month |
+| `acccal now` | Force an immediate 100% calibration |
+| `acccal on` / `off` | Toggle auto-calibration |
+| `acccal log [clear]` | Manage calibration history logs |
+| `acccal delete` | Remove ACC hook and clean up files |
