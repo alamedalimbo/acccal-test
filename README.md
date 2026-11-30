@@ -1,36 +1,31 @@
-# acccal
+# acccal — ACC Auto-Calibration Manager
 
-An automated 100% battery calibration manager for **Advanced Charging Controller (ACC)** on rooted Android devices (Magisk, KernelSU, APatch).
+[![Latest Release](https://shields.io)](https://github.com)
+[![Total Downloads](https://shields.io)](https://github.com)
 
-`acccal` hooks directly into ACC's native `loopCmd` daemon—requiring **zero extra background daemons**—to periodically trigger `acc -f 100` so your battery stays calibrated while keeping your daily charge limit intact.
+Lightweight CLI & daemonless `loopCmd` hook for **Advanced Charging Controller (ACC)** by [vr25](https://github.com) (Magisk / KernelSU / APatch). Automatically triggers periodic 100% calibration charges (`acc -f 100`) without breaking your daily charge limit or running extra background daemons.
 
-## Features
-* **Zero Extra Daemons:** Runs cleanly inside ACC's existing `loopCmd` loop.
-* **Cycle-Based Mode (Default):** Triggers a 100% calibration charge every *N* battery cycles (default: 10 cycles), with an automatic 30-day fallback if `cycle_count` is unreadable.
-* **Monthly Mode:** Triggers on or after a specific day of the month (`01`–`28`).
-* **Smart Cooldown:** Built-in 12-hour cooldown prevents repeated triggers.
+### 📲 Install / Update
+Download **`install_acccal.sh`** from [Releases](https://github.com) and run as root:
+```sh
+su
+sh /sdcard/Download/install_acccal.sh
+```
 
-## Requirements
-* Rooted Android (Magisk, KernelSU, or APatch)
-* [Advanced Charging Controller (ACC)](https://github.com) installed and initialized
+### 🛠️ Commands
 
-## Installation
-1. Download `install.sh` (or clone this repo).
-2. Open a root terminal (Termux / ADB shell) and run:
-   ```sh
-   su
-   sh install.sh
-   ```
-
-## Usage
-Once installed, use the `acccal` command anywhere in a root shell:
-
-| Command | Description |
+| Command | Action |
 | :--- | :--- |
-| `acccal status` | View active status, `loopCmd` hook state, and cycle counts |
-| `acccal cycle <N>` | Calibrate every *N* battery cycles (e.g., `acccal cycle 10`) |
-| `acccal monthly <DD>` | Calibrate on/after day *DD* of each month (`01`–`28`) |
-| `acccal now` | Force a one-time 100% calibration immediately |
+| `acccal status` | Check active state, ACC hook, & battery cycle counts |
+| `acccal cycle <N>` | Calibrate every `N` cycles *(default: 10)* |
+| `acccal days <N>` | Calibrate every `N` days *(default: 14)* |
+| `acccal monthly <DD>` | Calibrate on/after day `DD` (`01`–`28`) each month |
+| `acccal now` | Force a 100% calibration immediately |
+| `acccal log [clear]` | View or clear calibration history log |
 | `acccal on` / `off` | Enable or pause auto-calibration |
-| `acccal log [clear]` | View or clear the calibration history log |
-| `acccal delete` | Remove the ACC hook and delete all `acccal` files |
+| `acccal delete` | Remove ACC hook & delete all files |
+
+### 🛡️ Built-in Protections
+* **35-Day Stalled-Cycle Safety Net** if the kernel battery cycle counter freezes
+* **Boot Clock Guard** waits for NTP time sync before checking schedules
+* **12-Hour Cooldown** prevents duplicate triggers
